@@ -1,0 +1,13 @@
+flowchart TD
+    M([Customer message]) --> IN{"Input guardrail<br/>manipulation?"}
+    IN -- "score >= 0.5" --> RF[Refuse]
+    IN -- ok --> AG["Agent<br/>model + middleware limits"]
+    AG <--> T["Tools<br/>get_order, check_policy,<br/>issue_refund, escalate_to_human"]
+    T <--> P[("Orders +<br/>refund policy")]
+    AG --> OUT{"Output guardrail<br/>false claim?"}
+    OUT -- "retry once" --> AG
+    OUT -- "still failing or empty" --> H[Human handoff]
+    OUT -- ok --> R([Reply])
+    RF --> R
+    H --> R
+    R --> L[(Langfuse trace and scores)]
