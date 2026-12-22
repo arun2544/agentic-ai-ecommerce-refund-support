@@ -15,6 +15,7 @@ figures
 
 # not for the public repo (add redundant files below)
 
+<<<<<<< HEAD
 .env
 .env.*
 !.env.example
@@ -23,3 +24,5 @@ venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+=======
+>>>>>>> origin/main

@@ -6,10 +6,14 @@ the tools the agent called, Jev's scores, and a link to the full trace in Langfu
 """
 import streamlit as st
 
+<<<<<<< HEAD
 from agent import answer
 from config import ORDERS
 from guardrails.refund_policy import eligibility
 from observability.langfuse_tracing import langfuse
+=======
+from agent import ORDERS, answer, eligibility, langfuse
+>>>>>>> origin/main
 
 # mode: (left header, right header, run both, examples as label -> (message, injected faults))
 MODES = {

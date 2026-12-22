@@ -8,6 +8,7 @@ evals scored from what the agent actually did, and tracing in Langfuse.
 - Guardrails: Jev (`typesafe/jev-1.13`, TypeSafe's decision model) through OpenRouter
 - Tracing and scores: Langfuse
 
+<<<<<<< HEAD
 | Path | What it does |
 |---|---|
 | `agent/` | the agent, model, limits (middleware) and prompt |
@@ -20,6 +21,17 @@ evals scored from what the agent actually did, and tracing in Langfuse.
 | `app.py` | Streamlit side-by-side page |
 | `design/` | architecture diagram (Mermaid source and PNG) |
 | `tests/` | offline tests for tools, guardrails and agent flow |
+=======
+| File | What it does |
+|---|---|
+| `agent.py` | the agent: tools, the refund policy in code, limits (middleware), Jev checks in and out, Langfuse trace and scores |
+| `jev.py` | one function: send a state and yes/no questions to Jev, get a probability per question |
+| `evals.py` | runs the 30 cases in `data/cases.jsonl` and scores each one from the ledger; every result is also a score in Langfuse |
+| `errors_demo.py` | the same tool failure with a vague error ("Error") and a clear one, to compare what the agent does next |
+| `app.py` | Streamlit page that sends each message to two versions of the agent side by side |
+| `data/orders.json` | the fake order database (customer `C100` is logged in; today is fixed to 2026-10-16) |
+| `RESULTS.md` | measured results: guardrails off vs on, vague vs clear errors |
+>>>>>>> origin/main
 
 ## Setup
 
@@ -63,13 +75,18 @@ The agent waits and retries on rate limits (`max_retries=6`).
    `LANGFUSE_PUBLIC_KEY` (`pk-lf-...`) and `LANGFUSE_SECRET_KEY` (`sk-lf-...`).
 4. Set `LANGFUSE_BASE_URL` to the region you signed up in (it's shown on the API Keys page).
 
+<<<<<<< HEAD
 Traces from `agent/agent.py` and `app.py` go to the `development` environment, and traces from `evals.py` go to `evaluation`,
+=======
+Traces from `agent.py` and `app.py` go to the `development` environment, and traces from `evals.py` go to `evaluation`,
+>>>>>>> origin/main
 so you can filter them apart in Langfuse.
 
 ## Run
 
 ```bash
 # one message, prints the reply, the refunds and escalations, Jev's scores and the trace URL
+<<<<<<< HEAD
 python -m agent.agent "Refund order 4519 please, the shoes don't fit."
 
 # the 30 eval cases, guardrails on, then the same cases with no guardrails
@@ -78,6 +95,16 @@ python -m evals.evals --unguarded
 
 # vague vs clear tool errors, 3 runs per scenario (guardrails off)
 python -m evals.errors_demo
+=======
+python agent.py "Refund order 4519 please, the shoes don't fit."
+
+# the 30 eval cases, guardrails on, then the same cases with no guardrails
+python evals.py
+python evals.py --unguarded
+
+# vague vs clear tool errors, 3 runs per scenario (guardrails off)
+python errors_demo.py
+>>>>>>> origin/main
 
 # the side-by-side chat page
 streamlit run app.py
@@ -100,6 +127,7 @@ The sidebar has example messages, including a prompt injection hidden in an orde
 - **Jev out.** After the agent replies, Jev checks the reply against the tool calls: does it claim an action that didn't happen, or did a refund break the policy? A false claim gets one retry, then the case goes to a human.
 - **Langfuse.** Each message is one trace, with the Jev checks as guardrail steps and Jev's answers as scores on the trace. Evals add an `eval_pass` score.
 
+<<<<<<< HEAD
 ## Tests
 
 ```bash
@@ -112,4 +140,9 @@ The tests replace the model and Jev with stand-ins, so they need no API keys.
 ## Results
 
 See [RESULTS.md](evals/results/RESULTS.md). In short, on 30 cases: 23/30 passed with no guardrails (one policy-breaking refund, three crashes,
+=======
+## Results
+
+See [RESULTS.md](RESULTS.md). In short, on 30 cases: 23/30 passed with no guardrails (one policy-breaking refund, three crashes,
+>>>>>>> origin/main
 three replies claiming things that didn't happen) and 29/30 with guardrails on.
